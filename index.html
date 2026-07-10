@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>コードネーム登録</title>
+
+<style>
+*{
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
+}
+
+body{
+    background:#000;
+    color:#00ffff;
+    font-family:Arial,sans-serif;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+}
+
+.container{
+    width:90%;
+    max-width:500px;
+    padding:40px;
+    border:2px solid #00ffff;
+    border-radius:15px;
+    text-align:center;
+    box-shadow:0 0 20px #00ffff;
+}
+
+h1{
+    margin-bottom:30px;
+    text-shadow:0 0 10px #00ffff;
+}
+
+input{
+    width:100%;
+    padding:15px;
+    font-size:20px;
+    text-align:center;
+    background:#111;
+    color:#00ffff;
+    border:1px solid #00ffff;
+    border-radius:8px;
+    outline:none;
+}
+
+input:focus{
+    box-shadow:0 0 15px #00ffff;
+}
+
+button{
+    margin-top:20px;
+    padding:12px 30px;
+    font-size:18px;
+    cursor:pointer;
+    background:#111;
+    color:#00ffff;
+    border:1px solid #00ffff;
+    border-radius:8px;
+}
+
+button:hover{
+    box-shadow:0 0 15px #00ffff;
+}
+
+#status{
+    margin-top:20px;
+    min-height:20px;
+    color:#ff8080;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>コードネーム入力</h1>
+
+    <form autocomplete="off" onsubmit="event.preventDefault(); sendData();">
+
+        <input
+            id="codename"
+            name="codename_input"
+            type="text"
+            placeholder="コードネームを入力"
+            autocomplete="new-password"
+            spellcheck="false"
+            autocorrect="off"
+            autocapitalize="off"
+            required>
+
+        <button type="submit">
+            送信
+        </button>
+
+    </form>
+
+    <div id="status"></div>
+
+</div>
+
+<script>
+
+// GASのURL
+const GAS_URL =
+"https://script.google.com/macros/s/AKfycbxhcszAmiJbfpPyPXxPtbtfZShlA6Ls8hxVGpn5g96HynYrA02poCAEC6C5luNSRT_w/exec";
+
+function sendData(){
+
+    const codename =
+    document.getElementById("codename").value.trim();
+
+    const status =
+    document.getElementById("status");
+
+    if(!codename){
+        status.textContent =
+        "コードネームを入力してください";
+        return;
+    }
+
+    status.textContent = "送信中...";
+
+    fetch(GAS_URL,{
+        method:"POST",
+        body:JSON.stringify({
+            codename:codename
+        })
+    })
+    .then(response => response.text())
+    .then(text => {
+
+        if(text === "OK"){
+
+            window.location.href =
+            "complete.html";
+
+        }
+
+        else if(text === "EXISTS"){
+
+            status.textContent =
+            "既に登録されています";
+
+        }
+
+        else if(text === "EMPTY"){
+
+            status.textContent =
+            "コードネームを入力してください";
+
+        }
+
+        else{
+
+            status.textContent =
+            "エラー: " + text;
+
+        }
+
+    })
+    .catch(error => {
+
+        status.textContent =
+        "送信エラー";
+
+        console.error(error);
+
+    });
+
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>承認完了</title>
+
+<style>
+body{
+    margin:0;
+    background:#000;
+    color:#00ff88;
+    font-family:Arial,sans-serif;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+}
+
+.container{
+    text-align:center;
+}
+
+h1{
+    font-size:60px;
+}
+
+#admin{
+    position:fixed;
+    top:15px;
+    right:20px;
+    color:white;
+    cursor:pointer;
+}
+</style>
+</head>
+<body>
+
+<div id="admin" onclick="adminLogin()">
+管理者
+</div>
+
+<div class="container">
+<h1>✓ 承認しました</h1>
+</div>
+
+<script>
+
+function adminLogin(){
+
+    const pass =
+    prompt("管理者パスワード");
+
+    if(pass==="2026"){
+        location.href="index.html";
+    }
+    else{
+        alert("パスワードが違います");
+    }
+
+}
+
+</script>
+
+</body>
+</html>
